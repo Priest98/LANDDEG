@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+outputs*/
+results/
+# keep real survey data out of the public repo
+data/*
+!data/synthetic_samples.csv

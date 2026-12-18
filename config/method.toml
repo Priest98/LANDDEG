@@ -1,0 +1,114 @@
+# Land degradation hazard method
+#
+# Each indicator is converted to a 0-1 score with a standard scoring
+# function, the scores are combined into a weighted Soil Quality Index
+# (SQI), and the Degradation Index is DI = 1 - SQI.
+#
+# Every threshold and weight lives in this file, so the method can be
+# changed (or replaced with a published scheme) without touching the code.
+#
+# Scoring functions:
+#   more_is_better : 0 at or below `lower`, 1 at or above `upper`, linear between
+#   less_is_better : 1 at or below `lower`, 0 at or above `upper`, linear between
+#   optimum        : 0 below `lower`, rises to 1 at `opt_low`, stays 1 to
+#                    `opt_high`, falls back to 0 at `upper`
+#
+# Thresholds below are general guide values for tropical savanna topsoils.
+# Replace them with your own critical limits before drawing conclusions.
+
+[meta]
+name = "Weighted additive land degradation hazard index"
+version = "0.1.0"
+
+[classes]
+# Degradation Index (0-1) bins. Lower edge inclusive, upper edge exclusive,
+# except the last bin which includes 1.0.
+edges = [0.0, 0.25, 0.50, 0.75, 1.0]
+labels = [
+  "Slightly Degraded",
+  "Moderately Degraded",
+  "Highly Degraded",
+  "Very Highly Degraded",
+]
+
+[indicators.organic_carbon]
+label = "Organic carbon"
+unit = "%"
+function = "more_is_better"
+lower = 0.4
+upper = 2.0
+weight = 0.15
+
+[indicators.total_nitrogen]
+label = "Total nitrogen"
+unit = "%"
+function = "more_is_better"
+lower = 0.05
+upper = 0.20
+weight = 0.10
+
+[indicators.avail_p]
+label = "Available P (Bray-1)"
+unit = "mg/kg"
+function = "more_is_better"
+lower = 3.0
+upper = 20.0
+weight = 0.10
+
+[indicators.cec]
+label = "CEC"
+unit = "cmol/kg"
+function = "more_is_better"
+lower = 3.0
+upper = 15.0
+weight = 0.10
+
+[indicators.exch_k]
+label = "Exchangeable K"
+unit = "cmol/kg"
+function = "more_is_better"
+lower = 0.1
+upper = 0.6
+weight = 0.05
+
+[indicators.base_saturation]
+label = "Base saturation"
+unit = "%"
+function = "more_is_better"
+lower = 35.0
+upper = 80.0
+weight = 0.10
+
+[indicators.ph_h2o]
+label = "pH (water)"
+unit = "-"
+function = "optimum"
+lower = 4.5
+opt_low = 6.0
+opt_high = 7.0
+upper = 8.5
+weight = 0.10
+
+[indicators.bulk_density]
+label = "Bulk density"
+unit = "g/cm3"
+function = "less_is_better"
+lower = 1.30
+upper = 1.75
+weight = 0.10
+
+[indicators.sand]
+label = "Sand"
+unit = "%"
+function = "less_is_better"
+lower = 50.0
+upper = 90.0
+weight = 0.10
+
+[indicators.slope]
+label = "Slope"
+unit = "%"
+function = "less_is_better"
+lower = 2.0
+upper = 15.0
+weight = 0.10
